@@ -55,29 +55,24 @@ Expression: "entry.first().resource.ofType(Composition).exists()"
 // contradiccion detectable. Ver la pagina Alcance de la firma digital.
 // ==============================================================================================================
 
-Invariant: CRBundleIdentMatch1
-Description: "Bundle.identifier debe coincidir con Composition.identifier. El identificador del sobre queda fuera del alcance de la firma, asi que se exige que sea copia del que si esta firmado: si alguien re-etiqueta el documento, la copia firmada lo desmiente."
-Severity: #error
-Expression: "identifier.value = entry.resource.ofType(Composition).identifier.value.single()"
-
 Invariant: CRBundleAttester1
 Description: "El documento debe declarar su atestacion en Composition.attester. La firma detached se conserva en Provenance y la declaracion clinica de responsabilidad debe vivir dentro de entry[]."
 Severity: #error
 Expression: "entry.resource.ofType(Composition).attester.exists()"
 
 Profile: CRBundleLaboratoryResult
-Parent: Bundle
+Parent: https://hl7.or.cr/fhir/core/StructureDefinition/cr-bundle-documento
 Id: cr-bundle-laboratory-result
 Title: "Bundle Laboratorio"
 Description: "Perfil de Bundle tipo document para intercambio de resultados de laboratorio (HbA1c y glucosa en ayunas) en el PoC de Costa Rica. La firma digital JAdES se conserva de forma detached en CRDetachedSignatureProvenanceLaboratoryResult."
 
-* ^url = "https://hl7.meddyg.com/fhir/laboratory-results/StructureDefinition/cr-bundle-laboratory-result"
-* ^version = "0.3.0"
+* ^url = "https://hl7.or.cr/fhir/labresult/StructureDefinition/cr-bundle-laboratory-result"
+* ^version = "0.1.0"
 * ^status = #draft
 * ^experimental = true
-* ^publisher = "MEDDYG"
+* ^publisher = "Iniciativa HL7 Costa Rica"
 * ^jurisdiction = urn:iso:std:iso:3166#CR
-* obeys CRBundleDR1 and CRBundleComp1 and CRBundleOBS1 and CRBundleDROBSLink1 and CRBundleCompDRSubj1 and CRBundleCompDRType1 and CRBundleCompFirst1 and CRBundleIdentMatch1 and CRBundleAttester1
+* obeys CRBundleDR1 and CRBundleComp1 and CRBundleOBS1 and CRBundleDROBSLink1 and CRBundleCompDRSubj1 and CRBundleCompDRType1 and CRBundleCompFirst1 and CRBundleAttester1
 
 * type 1..1 MS
 * type = #document
@@ -85,8 +80,8 @@ Description: "Perfil de Bundle tipo document para intercambio de resultados de l
 * type ^definition = "Indica que el recurso es un Bundle de tipo document. ADVERTENCIA: no esta cubierto por la firma digital. Un consumidor debe verificar que exista una Composition conforme al perfil documental y no confiar unicamente en este valor."
 
 * identifier 1..1 MS
-* identifier ^short = "Identificador del documento"
-* identifier ^definition = "Identificador de negocio del Bundle document. ADVERTENCIA: queda fuera del alcance de la firma digital y puede alterarse sin invalidarla. El invariante CRBundleIdentMatch1 exige que coincida con Composition.identifier, que si esta firmado."
+* identifier ^short = "Identificador de esta versión del Bundle"
+* identifier ^definition = "Identificador UUID de esta versión del Bundle document, conforme al perfil CRBundleDocumento. El identificador persistente del documento está en Composition.identifier."
 * identifier.system 1..1 MS
 * identifier.system ^short = "Sistema del identificador del documento"
 * identifier.system ^definition = "Namespace o sistema que gobierna el identificador del Bundle document. Permite comprender el origen del identificador en el contexto del PoC."
@@ -117,7 +112,6 @@ Description: "Perfil de Bundle tipo document para intercambio de resultados de l
 * entry ^slicing.discriminator[0].path = "resource"
 * entry ^slicing.rules = #open
 * entry contains
-	composition 1..1 and
 	diagnosticReport 1..1 and
 	patient 1..1 and
 	observation 1..* and
@@ -125,10 +119,10 @@ Description: "Perfil de Bundle tipo document para intercambio de resultados de l
 	specimen 0..* and
 	practitioner 0..* and
 	practitionerRole 0..*
-* entry[composition] MS
-* entry[composition] ^short = "Entrada de Composition"
-* entry[composition] ^definition = "Slice que contiene la Composition principal del documento clínico. Debe existir exactamente una para estructurar el reporte de laboratorio."
-* entry[composition].resource only CRCompositionLaboratoryResult
+* entry[composicion] MS
+* entry[composicion] ^short = "Entrada de Composition"
+* entry[composicion] ^definition = "Slice nacional que contiene la Composition principal del documento clínico; se especializa con el perfil de resultados de laboratorio."
+* entry[composicion].resource only CRCompositionLaboratoryResult
 * entry[diagnosticReport] MS
 * entry[diagnosticReport] ^short = "Entrada de DiagnosticReport"
 * entry[diagnosticReport] ^definition = "Slice que contiene el DiagnosticReport principal del documento. Debe existir exactamente uno y representar el reporte analítico de laboratorio."

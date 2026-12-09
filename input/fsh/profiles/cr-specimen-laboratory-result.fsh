@@ -18,11 +18,11 @@ Id: cr-specimen-laboratory-result
 Title: "Specimen Laboratorio"
 Description: "Perfil de muestra biológica para pruebas de laboratorio (HbA1c y glucosa en ayunas) en el PoC de resultados de laboratorio."
 
-* ^url = "https://hl7.meddyg.com/fhir/laboratory-results/StructureDefinition/cr-specimen-laboratory-result"
-* ^version = "0.3.0"
+* ^url = "https://hl7.or.cr/fhir/labresult/StructureDefinition/cr-specimen-laboratory-result"
+* ^version = "0.1.0"
 * ^status = #draft
 * ^experimental = true
-* ^publisher = "MEDDYG"
+* ^publisher = "Iniciativa HL7 Costa Rica"
 * ^jurisdiction = urn:iso:std:iso:3166#CR
 
 * status 1..1 MS

@@ -32,7 +32,7 @@ Usage: #example
 * active = true
 * practitioner = Reference(PractitionerLaboratoryResultExample)
 * organization = Reference(OrganizationHospitalMexicoLabExample)
-* code[0] = http://terminology.hl7.org/CodeSystem/practitioner-role#doctor
+* code[profesion] = https://hl7.or.cr/fhir/terminology/CodeSystem/cr-profesion-salud#medicina "Medicina"
 
 Instance: ObservationHbA1cLaboratoryResultExample
 InstanceOf: CRObservationLaboratoryResult
@@ -40,6 +40,8 @@ Title: "Observación de Laboratorio - HbA1c"
 Description: "Ejemplo de Observation para resultado de laboratorio de HbA1c en porcentaje."
 Usage: #example
 * insert VersionedExampleProfile(cr-observation-laboratory-result)
+* insert IdentificadorObservacion(cj-3101000100, OBS-HBA1C-004)
+* meta.security[confidencialidad] = http://terminology.hl7.org/CodeSystem/v3-Confidentiality#N
 
 * language = #es
 * text.status = #generated
@@ -49,6 +51,7 @@ Usage: #example
 * code = $loinc#4548-4
 * subject = Reference(PatientLaboratoryResultExample)
 * effectiveDateTime = "2026-04-07T09:00:00-06:00"
+* issued = "2026-04-07T09:30:00-06:00"
 * performer[0] = Reference(OrganizationHospitalMexicoLabExample)
 * performer[1] = Reference(PractitionerRoleHospitalMexicoLabExample)
 * valueQuantity.value = 7.1
@@ -78,7 +81,7 @@ Usage: #example
 * performer[0] = Reference(OrganizationHospitalMexicoLabExample)
 * performer[1] = Reference(PractitionerRoleHospitalMexicoLabExample)
 * specimen[0] = Reference(SpecimenHbA1cLaboratoryResultExample)
-* result[0] = Reference(ObservationHbA1cLaboratoryResultExample)
+* result[0].reference = "https://hl7.or.cr/fhir/labresult/Observation/ObservationHbA1cLaboratoryResultExample"
 * conclusion = "Resultado de HbA1c por encima del rango esperado para control glucémico normal."
 
 Instance: CompositionHbA1cLaboratoryResultExample
@@ -91,8 +94,10 @@ Usage: #example
 * language = #es
 * text.status = #generated
 * text.div = "<div xmlns='http://www.w3.org/1999/xhtml' lang='es' xml:lang='es'><p>Documento clínico de resultados de laboratorio para prueba HbA1c.</p></div>"
-* identifier.system = "https://hl7.meddyg.com/fhir/laboratory-results/sid/documento-clinico"
+* identifier.system = "https://hl7.or.cr/fhir/sid/documento/cj-3101000100"
 * identifier.value = "DOC-HBA1C"
+* version = "1"
+* meta.security[confidencialidad] = http://terminology.hl7.org/CodeSystem/v3-Confidentiality#N
 // La atestacion vive aqui y no en Signature.who: el sobre del Bundle no
 // esta cubierto por la firma. Ver la pagina Alcance de la firma digital.
 * attester[0].mode = http://hl7.org/fhir/composition-attestation-mode#legal
@@ -104,9 +109,12 @@ Usage: #example
 * date = "2026-04-07T09:35:00-06:00"
 * author[0] = Reference(OrganizationHospitalMexicoLabExample)
 * author[1] = Reference(PractitionerRoleHospitalMexicoLabExample)
+* custodian = Reference(OrganizationHospitalMexicoExample)
 * title = "Reporte de laboratorio HbA1c"
 * section[0].title = "Resultados de laboratorio"
-* section[0].entry[0] = Reference(DiagnosticReportHbA1cLaboratoryResultExample)
+* section[0].text.status = #generated
+* section[0].text.div = "<div xmlns='http://www.w3.org/1999/xhtml' lang='es'><p>Resultado de HbA1c del paciente.</p></div>"
+* section[0].entry[0].reference = "https://hl7.or.cr/fhir/labresult/DiagnosticReport/DiagnosticReportHbA1cLaboratoryResultExample"
 
 Instance: BundleHbA1cLaboratoryResultDocumentExample
 InstanceOf: CRBundleLaboratoryResult
@@ -116,37 +124,37 @@ Usage: #example
 * insert VersionedExampleProfile(cr-bundle-laboratory-result)
 
 * type = #document
-// El identificador del sobre es copia del de la Composition, que es el que la
-// firma cubre. Lo exige el invariante CRBundleIdentMatch1.
-* identifier.system = "https://hl7.meddyg.com/fhir/laboratory-results/sid/documento-clinico"
-* identifier.value = "DOC-HBA1C"
+// Identificador UUID propio de esta versión del Bundle, conforme a CRBundleDocumento.
+* identifier.system = "urn:ietf:rfc:3986"
+* identifier.value = "urn:uuid:00000000-0000-4000-8000-000000000005"
+* meta.security[0] = http://terminology.hl7.org/CodeSystem/v3-Confidentiality#N
 * timestamp = "2026-04-07T09:35:00-06:00"
-* entry[composition].fullUrl = "https://hl7.meddyg.com/fhir/laboratory-results/Composition/CompositionHbA1cLaboratoryResultExample"
-* entry[composition].resource = CompositionHbA1cLaboratoryResultExample
+* entry[composicion].fullUrl = "https://hl7.or.cr/fhir/labresult/Composition/CompositionHbA1cLaboratoryResultExample"
+* entry[composicion].resource = CompositionHbA1cLaboratoryResultExample
 
-* entry[diagnosticReport].fullUrl = "https://hl7.meddyg.com/fhir/laboratory-results/DiagnosticReport/DiagnosticReportHbA1cLaboratoryResultExample"
+* entry[diagnosticReport].fullUrl = "https://hl7.or.cr/fhir/labresult/DiagnosticReport/DiagnosticReportHbA1cLaboratoryResultExample"
 * entry[diagnosticReport].resource = DiagnosticReportHbA1cLaboratoryResultExample
 
-* entry[observation].fullUrl = "https://hl7.meddyg.com/fhir/laboratory-results/Observation/ObservationHbA1cLaboratoryResultExample"
+* entry[observation].fullUrl = "https://hl7.or.cr/fhir/labresult/Observation/ObservationHbA1cLaboratoryResultExample"
 * entry[observation].resource = ObservationHbA1cLaboratoryResultExample
 
-* entry[specimen].fullUrl = "https://hl7.meddyg.com/fhir/laboratory-results/Specimen/SpecimenHbA1cLaboratoryResultExample"
+* entry[specimen].fullUrl = "https://hl7.or.cr/fhir/labresult/Specimen/SpecimenHbA1cLaboratoryResultExample"
 * entry[specimen].resource = SpecimenHbA1cLaboratoryResultExample
 
-* entry[patient].fullUrl = "https://hl7.meddyg.com/fhir/laboratory-results/Patient/PatientLaboratoryResultExample"
+* entry[patient].fullUrl = "https://hl7.or.cr/fhir/labresult/Patient/PatientLaboratoryResultExample"
 * entry[patient].resource = PatientLaboratoryResultExample
 
-* entry[organization][0].fullUrl = "https://hl7.meddyg.com/fhir/laboratory-results/Organization/OrganizationHospitalMexicoLabExample"
+* entry[organization][0].fullUrl = "https://hl7.or.cr/fhir/labresult/Organization/OrganizationHospitalMexicoLabExample"
 * entry[organization][0].resource = OrganizationHospitalMexicoLabExample
 
-* entry[organization][1].fullUrl = "https://hl7.meddyg.com/fhir/laboratory-results/Organization/OrganizationHospitalMexicoExample"
+* entry[organization][1].fullUrl = "https://hl7.or.cr/fhir/labresult/Organization/OrganizationHospitalMexicoExample"
 * entry[organization][1].resource = OrganizationHospitalMexicoExample
 
-* entry[organization][2].fullUrl = "https://hl7.meddyg.com/fhir/laboratory-results/Organization/OrganizationCCSSExample"
+* entry[organization][2].fullUrl = "https://hl7.or.cr/fhir/labresult/Organization/OrganizationCCSSExample"
 * entry[organization][2].resource = OrganizationCCSSExample
 
-* entry[practitioner].fullUrl = "https://hl7.meddyg.com/fhir/laboratory-results/Practitioner/PractitionerLaboratoryResultExample"
+* entry[practitioner].fullUrl = "https://hl7.or.cr/fhir/labresult/Practitioner/PractitionerLaboratoryResultExample"
 * entry[practitioner].resource = PractitionerLaboratoryResultExample
 
-* entry[practitionerRole].fullUrl = "https://hl7.meddyg.com/fhir/laboratory-results/PractitionerRole/PractitionerRoleHospitalMexicoLabExample"
+* entry[practitionerRole].fullUrl = "https://hl7.or.cr/fhir/labresult/PractitionerRole/PractitionerRoleHospitalMexicoLabExample"
 * entry[practitionerRole].resource = PractitionerRoleHospitalMexicoLabExample

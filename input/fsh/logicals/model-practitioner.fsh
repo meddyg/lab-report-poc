@@ -8,18 +8,18 @@ Id: LogicalModelPractitionerLaboratoryResult
 Title: "Datos del Profesional de Salud"
 Description: "Modelo lógico que define los datos del profesional de salud necesarios para representar resultados de laboratorio, basado en el perfil de practitioner del CORE de Costa Rica."
 
-* ^url = "https://hl7.meddyg.com/fhir/laboratory-results/StructureDefinition/LogicalModelPractitionerLaboratoryResult"
-* ^version = "0.3.0"
+* ^url = "https://hl7.or.cr/fhir/labresult/StructureDefinition/LogicalModelPractitionerLaboratoryResult"
+* ^version = "0.1.0"
 * ^status = #draft
 * ^experimental = true
-* ^publisher = "MEDDYG"
+* ^publisher = "Iniciativa HL7 Costa Rica"
 
 * identificacion 1..1 Identifier "Identificador del profesional de salud."
     "Identificador principal del profesional de salud que participa en la emisión, validación o revisión del resultado HbA1c. Puede corresponder a cédula, licencia o identificador institucional según el escenario implementado."
 
 * tipoIdentificador 1..1 code "Tipo de identificador del profesional de salud."
     "Tipo del identificador con el que se registra al profesional de salud. Permite a los implementadores interpretar si el valor corresponde a cédula, licencia, identificador institucional u otra credencial válida en el contexto costarricense."
-* tipoIdentificador from CRIdentifierTypesSet (required)
+* tipoIdentificador from https://hl7.or.cr/fhir/terminology/ValueSet/cr-tipo-identificacion-profesional (required)
 
 * primerNombre 1..1 string "Primer nombre del profesional de salud."
     "Primer nombre oficial del profesional de salud, utilizado para trazabilidad clínica, auditoría y presentación del emisor o validador del resultado."

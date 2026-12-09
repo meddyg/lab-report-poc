@@ -1,10 +1,8 @@
-# Seguridad y Trazabilidad
-
-Esta página describe el modelo de seguridad y trazabilidad aplicado en el flujo de resultados de laboratorio del PoC de Costa Rica, cubriendo los recursos FHIR `Provenance` y `AuditEvent`.
+Esta página describe el modelo de seguridad y trazabilidad aplicado en el flujo de resultados de laboratorio de esta guía, cubriendo los recursos FHIR `Provenance` y `AuditEvent`.
 
 ---
 
-## Flujo de actores
+### Flujo de actores
 
 El flujo de intercambio de resultados de laboratorio involucra los siguientes actores:
 
@@ -16,15 +14,15 @@ Cada actor tiene responsabilidades específicas de trazabilidad, diferenciadas e
 
 ---
 
-## Provenance — Cadena de Custodia
+### Provenance — Cadena de Custodia
 
 El recurso `Provenance` documenta **el origen y la historia del resultado de laboratorio**: quién lo generó, quién lo transformó y quién lo custodia.
 
-### ¿Quién genera Provenance?
+#### ¿Quién genera Provenance?
 
 El **FHIR Repository** genera el `Provenance` en el momento en que registra un nuevo `DiagnosticReport`, documentando los agentes participantes.
 
-### Estructura mínima
+#### Estructura mínima
 
 | Campo | Valor esperado |
 |---|---|
@@ -34,7 +32,7 @@ El **FHIR Repository** genera el `Provenance` en el momento en que registra un n
 | `agent[custodio]` | Organización responsable del repositorio FHIR |
 | `entity` *(opcional)* | Recurso fuente si el resultado fue transformado o transcrito |
 
-### Cuándo incluir `entity`
+#### Cuándo incluir `entity`
 
 Incluir `entity` cuando el resultado pasó por una transformación antes de ser registrado (por ejemplo, transcripción desde HL7 v2 o revisión por un profesional). El campo `entity.role` indica el tipo de transformación:
 
@@ -44,11 +42,11 @@ Incluir `entity` cuando el resultado pasó por una transformación antes de ser 
 
 ---
 
-## AuditEvent — Registro de Eventos de Acceso
+### AuditEvent — Registro de Eventos de Acceso
 
 El recurso `AuditEvent` registra **quién hizo qué, sobre qué recurso y cuándo**. A diferencia de `Provenance`, que describe el origen del dato, `AuditEvent` describe las interacciones con el sistema.
 
-### Responsabilidad por actor
+#### Responsabilidad por actor
 
 Cada actor del flujo **genera su propio `AuditEvent`** para las acciones que él procesa (principio: el sistema que recibe la solicitud es responsable de registrarla).
 
@@ -62,9 +60,9 @@ Cada actor del flujo **genera su propio `AuditEvent`** para las acciones que él
 | **Consent** | Consulta de consentimiento previo | `R` (read) | `Consent` |
 | **Client FHIR** | Solicitud de resultado *(recomendado)* | `R` (read) | `DiagnosticReport` |
 
-> **Nota:** El Client FHIR puede también registrar AuditEvents de forma local para sus propios fines de auditoría, aunque no es obligatorio en este PoC.
+> **Nota:** El Client FHIR puede también registrar AuditEvents de forma local para sus propios fines de auditoría, aunque no es obligatorio en esta guía.
 
-### Estructura mínima
+#### Estructura mínima
 
 | Campo | Valor esperado |
 |---|---|
@@ -80,7 +78,7 @@ Cada actor del flujo **genera su propio `AuditEvent`** para las acciones que él
 
 ---
 
-## Relación entre Provenance y AuditEvent
+### Relación entre Provenance y AuditEvent
 
 Ambos recursos son complementarios y no se reemplazan:
 

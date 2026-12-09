@@ -19,11 +19,11 @@ Id: cr-diagnostic-report-laboratory-result
 Title: "DiagnosticReport Laboratorio"
 Description: "Perfil de reporte diagnóstico para representar resultados de laboratorio en el PoC de Costa Rica, incluyendo HbA1c y glucosa en ayunas."
 
-* ^url = "https://hl7.meddyg.com/fhir/laboratory-results/StructureDefinition/cr-diagnostic-report-laboratory-result"
-* ^version = "0.3.0"
+* ^url = "https://hl7.or.cr/fhir/labresult/StructureDefinition/cr-diagnostic-report-laboratory-result"
+* ^version = "0.1.0"
 * ^status = #draft
 * ^experimental = true
-* ^publisher = "MEDDYG"
+* ^publisher = "Iniciativa HL7 Costa Rica"
 * ^jurisdiction = urn:iso:std:iso:3166#CR
 
 * status 1..1 MS
@@ -37,7 +37,7 @@ Description: "Perfil de reporte diagnóstico para representar resultados de labo
 * category ^definition = "Clasificación general del reporte como reporte de laboratorio, permitiendo a los sistemas consumidores reconocer el tipo documental y aplicar procesamiento específico."
 
 * code 1..1 MS
-* code from https://hl7.meddyg.com/fhir/laboratory-results/ValueSet/lab-test-codes (required)
+* code from https://hl7.or.cr/fhir/labresult/ValueSet/lab-test-codes (required)
 * code ^short = "Código principal del reporte"
 * code ^definition = "Código clínico LOINC que identifica la prueba de laboratorio reportada en el PoC, como HbA1c o glucosa en ayunas."
 

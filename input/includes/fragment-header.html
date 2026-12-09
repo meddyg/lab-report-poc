@@ -1,0 +1,13 @@
+{% comment %}
+  Encabezado de las guías de la Iniciativa HL7 Costa Rica: el logo de la Iniciativa a la izquierda, con enlace a hl7.or.cr, y el logo de FHIR a
+  la derecha, con enlace a la especificación de la versión de FHIR de la guía (site.data.fhir.path).
+  El título y el estado de la guía los pone el template en el centro. Es el mismo en todas las guías.
+{% endcomment %}
+        <div id="cr-nav">
+          <a id="cr-marca" href="https://hl7.or.cr" data-no-external="true"><img src="https://hl7.or.cr/logo-iniciativa-hl7cr.png" alt="HL7® Iniciativa Costa Rica" height="56"/></a>
+        </div>
+        <div id="family-nav">
+          <a id="family-logo" href="{{site.data.fhir.path}}index.html" data-no-external="true">
+            <img height="50" alt="Visitar la especificación FHIR" src="assets/images/fhir-logo-www.png"/>
+          </a>
+        </div>

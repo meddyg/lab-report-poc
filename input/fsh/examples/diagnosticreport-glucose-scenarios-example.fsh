@@ -11,6 +11,6 @@ Usage: #example
 * subject = Reference(PatientLaboratoryResultExample)
 * performer[0] = Reference(OrganizationHospitalMexicoLabExample)
 * specimen = Reference(SpecimenGlucoseFastingExample)
-* result[0] = Reference(ObservationGlucoseFastingExample)
+* result[0].reference = "https://hl7.or.cr/fhir/labresult/Observation/ObservationGlucoseFastingExample"
 * effectiveDateTime = "2024-05-20T08:00:00-06:00"
 * issued = "2024-05-20T09:00:00-06:00"

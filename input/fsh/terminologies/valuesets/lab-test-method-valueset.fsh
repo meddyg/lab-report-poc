@@ -7,11 +7,11 @@ Id: lab-test-method-codes
 Title: "Códigos de Métodos de Pruebas de Laboratorio"
 Description: "Conjunto de valores que define los códigos SNOMED CT válidos para métodos utilizados en pruebas de laboratorio clínico."
 
-* ^url = "https://hl7.meddyg.com/fhir/laboratory-results/ValueSet/lab-test-method-codes"
-* ^version = "0.3.0"
+* ^url = "https://hl7.or.cr/fhir/labresult/ValueSet/lab-test-method-codes"
+* ^version = "0.1.0"
 * ^status = #draft
 * ^experimental = true
-* ^publisher = "MEDDYG"
+* ^publisher = "Iniciativa HL7 Costa Rica"
 
 // Incluir todos los conceptos de SNOMED CT para procedimientos de análisis* $snomed#258066000 "Polymerase chain reaction technique"
 * $snomed#70601000052104 "Real-time polymerase chain reaction technique"

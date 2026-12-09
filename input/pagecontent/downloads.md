@@ -1,4 +1,4 @@
-Esta página proporciona información sobre los recursos disponibles de la Guía de Implementación de Resultados de Laboratorio Meddyg | Siftia.
+Esta página proporciona información sobre los recursos disponibles de la Guía de Implementación de Resultados de Laboratorio de Costa Rica.
 
 ### Recursos Disponibles
 
@@ -9,7 +9,7 @@ Los siguientes recursos están disponibles en esta Guía de Implementación:
 
 #### Paquetes NPM
 - [NPM Package](../package.tgz)
-- [NPM Package en español](../hl7.fhir.cr.meddyg.laboratory-results.es.tgz)
+- [NPM Package en español](../hl7.fhir.cr.labresult.es.tgz)
 
 #### Recursos Individuales
 - Consulta la sección de [Artefactos](artifacts.html) para ver todos los perfiles, extensiones y ValueSets disponibles

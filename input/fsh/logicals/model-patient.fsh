@@ -8,17 +8,17 @@ Id: LogicalModelPatientLaboratoryResult
 Title: "Datos del Paciente"
 Description: "Modelo lógico que define los datos del paciente necesarios para representar resultados de laboratorio, basado en el perfil de paciente del CORE de Costa Rica."
 
-* ^url = "https://hl7.meddyg.com/fhir/laboratory-results/StructureDefinition/LogicalModelPatientLaboratoryResult"
-* ^version = "0.3.0"
+* ^url = "https://hl7.or.cr/fhir/labresult/StructureDefinition/LogicalModelPatientLaboratoryResult"
+* ^version = "0.1.0"
 * ^status = #draft
 * ^experimental = true
-* ^publisher = "MEDDYG"
+* ^publisher = "Iniciativa HL7 Costa Rica"
 
 // ─── Datos generales del Paciente ─────────────────────────────────────
 
 * identificacion 1..* Identifier "Identificador(es) del paciente."
-    "Conjunto de identificadores del paciente en formato Identifier. Cada identificador debe incluir system y value, y su tipo debe pertenecer al conjunto CRIdentifierTypesSet (por ejemplo cédula nacional, pasaporte o DIMEX). Permite representar uno o varios identificadores por persona según la realidad operativa del emisor."
-* identificacion.type from CRIdentifierTypesSet (required)
+    "Conjunto de identificadores del paciente en formato Identifier. Cada identificador debe incluir system y value, y su tipo debe pertenecer al ValueSet nacional cr-tipo-identificacion (por ejemplo cédula nacional, pasaporte o DIMEX). Permite representar uno o varios identificadores por persona según la realidad operativa del emisor."
+* identificacion.type from https://hl7.or.cr/fhir/terminology/ValueSet/cr-tipo-identificacion (required)
 
 * primerNombre 1..1 string "Primer nombre del paciente."
     "Primer nombre oficial del paciente, utilizado para identificación humana, conciliación visual y presentación del resultado HbA1c en sistemas clínicos o administrativos."

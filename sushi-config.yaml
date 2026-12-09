@@ -3,39 +3,50 @@
 # │  used properties are included. For a list of all supported properties and their functions,     │
 # │  see: https://fshschool.org/docs/sushi/configuration/.                                         │
 # ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
-id: hl7.fhir.cr.meddyg.laboratory-results
-packageId: hl7.fhir.cr.meddyg.laboratory-results
-canonical: https://hl7.meddyg.com/fhir/laboratory-results
-name: LaboratoryResultsPoC
-title: Resultados de Laboratorio PoC
+id: hl7.fhir.cr.labresult
+packageId: hl7.fhir.cr.labresult
+canonical: https://hl7.or.cr/fhir/labresult
+name: CRLabResult
+title: Guía de Implementación de Resultados de Laboratorio de Costa Rica
 description: >-
-  Guía de implementación de Meddyg | Siftia - Resultados de Laboratorio PoC. Esta guía
-  define los perfiles, extensiones y otros artefactos FHIR necesarios para el registro
-  de resultados de laboratorio clínico en Costa Rica, con un enfoque específico en la integración
-  con las soluciones de Meddyg y Siftia.
+  Guía de implementación de resultados de laboratorio clínico de Costa Rica, en borrador. Es la
+  propuesta de guía nacional para el intercambio de resultados de laboratorio del sector privado,
+  como documento clínico FHIR R5, a partir de las guías core y de terminología de Costa Rica.
+  Por ahora aplica solo al sector privado, hasta que el Ministerio de Salud publique la hoja de ruta de las guías de implementación públicas.
 status: draft # draft | active | retired | unknown
-version: 0.3.0
+version: 0.1.0
 fhirVersion: 5.0.0 # https://www.hl7.org/fhir/valueset-FHIR-version.html
+language: es
 copyrightYear: 2026+
 releaseLabel: ci-build
 license: CC0-1.0 # https://www.hl7.org/fhir/valueset-spdx-license.html
 jurisdiction: urn:iso:std:iso:3166#CR "Costa Rica" # https://www.hl7.org/fhir/valueset-jurisdiction.html
+# Estado de la guía como estándar (draft | trial-use | normative | informative | deprecated |
+# external): draft mientras no pase por votación. El IG Publisher lo muestra en la guía y lo usa
+# como estado de los artefactos que no declaran el suyo.
+extension:
+  - url: http://hl7.org/fhir/StructureDefinition/structuredefinition-standards-status
+    valueCode: draft
+  - url: http://hl7.org/fhir/StructureDefinition/structuredefinition-fmm
+    valueInteger: 0
 publisher:
-  name: Meddyg | Siftia
-  url: https://meddyg.com
-  email: alejandro@meddyg.com
-  # email: test@example.org
+  name: Iniciativa HL7 Costa Rica
+  url: https://hl7.or.cr
+  email: info@hl7.or.cr
 
 # The dependencies property corresponds to IG.dependsOn. The key is the
 # package id and the value is the version (or dev/current). For advanced
 # use cases, the value can be an object with keys for id, uri, and version.
 #
-# dependencies:
-#   hl7.fhir.us.core: 3.1.0
-#   hl7.fhir.us.mcode:
-#     id: mcode
-#     uri: http://hl7.org/fhir/us/mcode/ImplementationGuide/hl7.fhir.us.mcode
-#     version: 1.0.0
+dependencies:
+  hl7.fhir.cr.terminology:
+    id: crterminology
+    uri: https://hl7.or.cr/fhir/terminology/ImplementationGuide/hl7.fhir.cr.terminology
+    version: dev
+  hl7.fhir.cr.core:
+    id: crcore
+    uri: https://hl7.or.cr/fhir/core/ImplementationGuide/hl7.fhir.cr.core
+    version: dev
 #
 #
 # The pages property corresponds to IG.definition.page. SUSHI can
@@ -53,11 +64,11 @@ pages:
   index.md:
     title: Inicio
   revision-semantica.md:
-    title: Relacion Semantica Bundle-PDF
+    title: Relación semántica Bundle-PDF
   alcance-de-la-firma.md:
-    title: Alcance de la Firma Digital
+    title: Alcance de la firma digital
   seguridad-trazabilidad.md:
-    title: Seguridad y Trazabilidad
+    title: Seguridad y trazabilidad
   credits.md:
     title: Créditos
   downloads.md:
@@ -101,9 +112,9 @@ parameters:
 menu:
   Inicio: index.html
   Artefactos: artifacts.html
-  Revision Semantica: revision-semantica.html
-  Seguridad y Trazabilidad: seguridad-trazabilidad.html
-  Alcance de la Firma: alcance-de-la-firma.html
+  Relación semántica: revision-semantica.html
+  Seguridad y trazabilidad: seguridad-trazabilidad.html
+  Alcance de la firma: alcance-de-la-firma.html
   Créditos: credits.html
   Descargas: downloads.html
 

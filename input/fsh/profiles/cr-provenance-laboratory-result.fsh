@@ -5,16 +5,16 @@
 // ==============================================================================================================
 
 Profile: CRProvenanceLaboratoryResult
-Parent: Provenance
+Parent: https://hl7.or.cr/fhir/core/StructureDefinition/cr-provenance
 Id: cr-provenance-laboratory-result
 Title: "Provenance Resultado de Laboratorio"
 Description: "Perfil de trazabilidad para documentar el origen y la cadena de custodia de los resultados de laboratorio (DiagnosticReport) en el PoC de Costa Rica. Cubre el flujo desde el sistema de origen (LIS o laboratorio) hasta el repositorio FHIR."
 
-* ^url = "https://hl7.meddyg.com/fhir/laboratory-results/StructureDefinition/cr-provenance-laboratory-result"
-* ^version = "0.3.0"
+* ^url = "https://hl7.or.cr/fhir/labresult/StructureDefinition/cr-provenance-laboratory-result"
+* ^version = "0.1.0"
 * ^status = #draft
 * ^experimental = true
-* ^publisher = "MEDDYG"
+* ^publisher = "Iniciativa HL7 Costa Rica"
 * ^jurisdiction = urn:iso:std:iso:3166#CR
 
 // --- Target ---
@@ -27,6 +27,11 @@ Description: "Perfil de trazabilidad para documentar el origen y la cadena de cu
 * recorded 1..1 MS
 * recorded ^short = "Fecha y hora en que se registró esta provenance"
 * recorded ^definition = "Instante en que el sistema registró la provenance. No debe ser anterior al recurso target."
+
+// Actividad común de Core: el sistema de laboratorio originó la procedencia del resultado.
+* activity 1..1 MS
+* activity from https://hl7.or.cr/fhir/terminology/ValueSet/cr-actividad-procedencia (required)
+* activity = http://terminology.hl7.org/CodeSystem/iso-21089-lifecycle#originate
 
 // --- Agente: Autor (laboratorio/LIS) ---
 * agent 1..* MS
@@ -60,15 +65,15 @@ Description: "Perfil de trazabilidad para documentar el origen y la cadena de cu
 * agent[custodio].type.coding.system 1..1 MS
 * agent[custodio].type.coding.system = "http://terminology.hl7.org/CodeSystem/provenance-participant-type"
 * agent[custodio].type.coding.code 1..1 MS
-* agent[custodio].type.coding.code = #custodian
-* agent[custodio].type = http://terminology.hl7.org/CodeSystem/provenance-participant-type#custodian
+* agent[custodio].type.coding.code = #transmitter
+* agent[custodio].type = http://terminology.hl7.org/CodeSystem/provenance-participant-type#transmitter
 * agent[custodio].type ^short = "Rol: custodio (repositorio FHIR que persiste el resultado)"
 * agent[custodio].type ^definition = "El agente custodio es el sistema u organización responsable de la custodia del resultado de laboratorio una vez que ha sido registrado en el repositorio FHIR. En este PoC, suele ser el repositorio FHIR que almacena el resultado para su consulta por parte de otros sistemas o profesionales."
 
 * agent[custodio].who 1..1 MS
-* agent[custodio].who only Reference(CROrganizationLaboratoryResult)
-* agent[custodio].who ^short = "Organización responsable del repositorio FHIR"
-* agent[custodio].who ^definition = "Referencia a la organización que actúa como custodio del resultado de laboratorio en el repositorio FHIR. En este PoC, se utiliza una organización ficticia 'Meddyg - Repositorio FHIR' para representar este rol."
+* agent[custodio].who only Reference(CRDeviceSistema)
+* agent[custodio].who ^short = "Sistema que custodia el resultado en el repositorio FHIR"
+* agent[custodio].who ^definition = "Referencia al sistema de información que actúa como transmisor y custodio técnico del resultado en el repositorio FHIR, identificado mediante el perfil nacional CRDeviceSistema."
 
 // --- Entidad de origen (opcional, para transformaciones) ---
 * entity MS

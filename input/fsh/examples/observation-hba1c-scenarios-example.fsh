@@ -8,6 +8,8 @@ Title: "Observation Laboratorio - Tamizaje EBAIS (HbA1c)"
 Description: "Ejemplo de observación HbA1c para tamizaje metabólico en primer nivel de atención de la CCSS con resultado dentro de rango esperado."
 Usage: #example
 * insert VersionedExampleProfile(cr-observation-laboratory-result)
+* meta.security[confidencialidad] = http://terminology.hl7.org/CodeSystem/v3-Confidentiality#N
+* insert IdentificadorObservacion(cj-3101000200, OBS-HBA1C-001)
 
 * language = #es
 * text.status = #generated
@@ -17,6 +19,7 @@ Usage: #example
 * code = $loinc#4548-4
 * subject = Reference(PatientHbA1cTamizajeEBAISExample)
 * effectiveDateTime = "2026-04-08T08:00:00-06:00"
+* issued = "2026-04-08T08:25:00-06:00"
 * performer[0] = Reference(OrganizationEBAISGoicoechea2LabExample)
 * performer[1] = Reference(PractitionerRoleEBAISGoicoechea2LabExample)
 * valueQuantity.value = 5.4
@@ -43,6 +46,8 @@ Title: "Observation Laboratorio - Seguimiento EBAIS (HbA1c)"
 Description: "Ejemplo de observación HbA1c para seguimiento ambulatorio en EBAIS con resultado elevado compatible con control subóptimo o prediabetes/diabetes según contexto clínico."
 Usage: #example
 * insert VersionedExampleProfile(cr-observation-laboratory-result)
+* meta.security[confidencialidad] = http://terminology.hl7.org/CodeSystem/v3-Confidentiality#N
+* insert IdentificadorObservacion(cj-3101000200, OBS-HBA1C-002)
 
 * language = #es
 * text.status = #generated
@@ -52,6 +57,7 @@ Usage: #example
 * code = $loinc#4548-4
 * subject = Reference(PatientHbA1cSeguimientoEBAISExample)
 * effectiveDateTime = "2026-04-08T09:10:00-06:00"
+* issued = "2026-04-08T09:40:00-06:00"
 * performer[0] = Reference(OrganizationEBAISGoicoechea2LabExample)
 * performer[1] = Reference(PractitionerRoleEBAISGoicoechea2LabExample)
 * valueQuantity.value = 6.3
@@ -78,6 +84,8 @@ Title: "Observation Laboratorio - Control Hospitalario (HbA1c)"
 Description: "Ejemplo de observación HbA1c para paciente en seguimiento hospitalario con mal control metabólico."
 Usage: #example
 * insert VersionedExampleProfile(cr-observation-laboratory-result)
+* meta.security[confidencialidad] = http://terminology.hl7.org/CodeSystem/v3-Confidentiality#N
+* insert IdentificadorObservacion(cj-3101000100, OBS-HBA1C-003)
 
 * language = #es
 * text.status = #generated
@@ -87,6 +95,7 @@ Usage: #example
 * code = $loinc#4548-4
 * subject = Reference(PatientHbA1cHospitalControlExample)
 * effectiveDateTime = "2026-04-08T10:00:00-06:00"
+* issued = "2026-04-08T10:35:00-06:00"
 * performer[0] = Reference(OrganizationHospitalMexicoLabExample)
 * performer[1] = Reference(PractitionerRoleHospitalMexicoLabExample)
 * valueQuantity.value = 9.2

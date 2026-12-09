@@ -9,16 +9,16 @@ Severity: #error
 Expression: "$this <= now()"
 
 Profile: CRObservationLaboratoryResult
-Parent: Observation
+Parent: https://hl7.or.cr/fhir/core/StructureDefinition/cr-observation
 Id: cr-observation-laboratory-result
 Title: "Observation Laboratorio"
 Description: "Perfil de observación para representar resultados de laboratorio (HbA1c y glucosa en ayunas) en el PoC de resultados de laboratorio en Costa Rica."
 
-* ^url = "https://hl7.meddyg.com/fhir/laboratory-results/StructureDefinition/cr-observation-laboratory-result"
-* ^version = "0.3.0"
+* ^url = "https://hl7.or.cr/fhir/labresult/StructureDefinition/cr-observation-laboratory-result"
+* ^version = "0.1.0"
 * ^status = #draft
 * ^experimental = true
-* ^publisher = "MEDDYG"
+* ^publisher = "Iniciativa HL7 Costa Rica"
 * ^jurisdiction = urn:iso:std:iso:3166#CR
 
 * status 1..1 MS
@@ -32,7 +32,7 @@ Description: "Perfil de observación para representar resultados de laboratorio 
 * category ^definition = "Clasificación general de la observación como resultado de laboratorio. Permite a sistemas consumidores identificar rápidamente que el recurso corresponde a un examen clínico de laboratorio."
 
 * code 1..1 MS
-* code from https://hl7.meddyg.com/fhir/laboratory-results/ValueSet/lab-test-codes (required)
+* code from https://hl7.or.cr/fhir/labresult/ValueSet/lab-test-codes (required)
 * code ^short = "Código de la prueba de laboratorio"
 * code ^definition = "Código LOINC de la prueba reportada (por ejemplo HbA1c o glucosa en ayunas), usado como eje semántico principal para interoperabilidad clínica."
 
@@ -73,7 +73,7 @@ Description: "Perfil de observación para representar resultados de laboratorio 
 * interpretation ^definition = "Clasificación resumida del resultado, por ejemplo alto o normal, para apoyar interpretación clínica rápida y procesamiento downstream."
 
 * method 0..1 MS
-* method from https://hl7.meddyg.com/fhir/laboratory-results/ValueSet/lab-test-method-codes (required)
+* method from https://hl7.or.cr/fhir/labresult/ValueSet/lab-test-method-codes (required)
 * method ^short = "Método analítico utilizado"
 * method ^definition = "Método o técnica de laboratorio con la que se obtuvo el resultado. Este dato facilita comparabilidad analítica, auditoría y comprensión del contexto técnico del resultado."
 

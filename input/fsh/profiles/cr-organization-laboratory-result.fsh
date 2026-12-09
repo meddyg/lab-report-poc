@@ -14,26 +14,27 @@ Severity: #warning
 Expression: "$this.length() <= 1000"
 
 Profile: CROrganizationLaboratoryResult
-Parent: Organization
+Parent: https://hl7.or.cr/fhir/core/StructureDefinition/cr-organization
 Id: cr-organization-laboratory-result
 Title: "Organization - Resultados de Laboratorio"
 Description: "Perfil de organización que define los datos de la organización necesarios para representar resultados de laboratorio, basado en el modelo lógico LogicalModelOrganizationLaboratoryResult y el perfil de organización del CORE de Costa Rica."
 
-* ^url = "https://hl7.meddyg.com/fhir/laboratory-results/StructureDefinition/cr-organization-laboratory-result"
-* ^version = "0.3.0"
+* ^url = "https://hl7.or.cr/fhir/labresult/StructureDefinition/cr-organization-laboratory-result"
+* ^version = "0.1.0"
 * ^status = #draft
 * ^experimental = true
-* ^publisher = "MEDDYG"
+* ^publisher = "Iniciativa HL7 Costa Rica"
 * ^jurisdiction = urn:iso:std:iso:3166#CR
 
 // Identificadores de la organización (tipoIdentificador + identificacion del modelo lógico)
-* identifier 1..* MS
+// Se admiten unidades organizacionales sin identificador propio; Core conserva la jerarquía con partOf.
+* identifier 0..* MS
   * ^short = "Identificadores de la organización"
   * ^definition = "Identificadores que permiten reconocer de forma inequívoca a la organización participante en el intercambio del resultado de laboratorio, por ejemplo la CCSS, un hospital, un EBAIS o un laboratorio clínico."
   * type 1..1 MS
     * ^short = "Tipo de identificador de la organización"
     * ^definition = "Clasifica el identificador organizacional, por ejemplo cédula jurídica o identificador institucional, para facilitar la interoperabilidad entre establecimientos y laboratorios del sistema de salud costarricense."
-  * type from https://hl7.meddyg.com/fhir/laboratory-results/ValueSet/cr-identifier-types (required)
+  * type from https://hl7.or.cr/fhir/terminology/ValueSet/cr-tipo-identificacion-organizacion (required)
   * system 1..1 MS
     * ^short = "Sistema del identificador organizacional"
     * ^definition = "Namespace o URI del dominio que emite o gobierna el identificador de la organización. Ayuda a distinguir identificadores nacionales, institucionales o de un caso de uso particular del PoC."

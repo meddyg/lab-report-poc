@@ -20,7 +20,7 @@ Usage: #example
 * performer[0] = Reference(OrganizationEBAISGoicoechea2LabExample)
 * performer[1] = Reference(PractitionerRoleEBAISGoicoechea2LabExample)
 * specimen[0] = Reference(SpecimenHbA1cTamizajeEBAISExample)
-* result[0] = Reference(ObservationHbA1cTamizajeEBAISExample)
+* result[0].reference = "https://hl7.or.cr/fhir/labresult/Observation/ObservationHbA1cTamizajeEBAISExample"
 * conclusion = "Resultado HbA1c dentro del rango general de referencia para tamizaje."
 * note.text = "El reporte corresponde a toma y procesamiento realizados en el primer nivel de atención."
 
@@ -42,7 +42,7 @@ Usage: #example
 * performer[0] = Reference(OrganizationEBAISGoicoechea2LabExample)
 * performer[1] = Reference(PractitionerRoleEBAISGoicoechea2LabExample)
 * specimen[0] = Reference(SpecimenHbA1cSeguimientoEBAISExample)
-* result[0] = Reference(ObservationHbA1cSeguimientoEBAISExample)
+* result[0].reference = "https://hl7.or.cr/fhir/labresult/Observation/ObservationHbA1cSeguimientoEBAISExample"
 * conclusion = "Resultado HbA1c elevado respecto al rango general; requiere correlación con el plan de seguimiento ambulatorio."
 * note.text = "Escenario pensado para control longitudinal en red de atención primaria CCSS."
 
@@ -64,6 +64,6 @@ Usage: #example
 * performer[0] = Reference(OrganizationHospitalMexicoLabExample)
 * performer[1] = Reference(PractitionerRoleHospitalMexicoLabExample)
 * specimen[0] = Reference(SpecimenHbA1cHospitalControlExample)
-* result[0] = Reference(ObservationHbA1cHospitalControlExample)
+* result[0].reference = "https://hl7.or.cr/fhir/labresult/Observation/ObservationHbA1cHospitalControlExample"
 * conclusion = "Resultado HbA1c persistentemente elevado, compatible con control glucémico no adecuado en contexto hospitalario."
 * note.text = "Ejemplo orientado a coordinación entre laboratorio hospitalario y seguimiento clínico especializado."

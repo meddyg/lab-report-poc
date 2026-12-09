@@ -1,6 +1,4 @@
-# Alcance de la firma digital
-
-## Decisión de implementación
+### Decisión de implementación
 
 Esta guía adopta la firma digital **detached** para los Bundle document de
 resultados de laboratorio. La decisión sigue la opción de firma detached del
@@ -11,7 +9,7 @@ original.
 La referencia de IHE DSG está disponible en
 https://profiles.ihe.net/ITI/TF/Volume1/ch-37.html.
 
-## Artefactos intercambiados
+### Artefactos intercambiados
 
 Un documento firmado se compone de dos recursos FHIR relacionados:
 
@@ -31,7 +29,7 @@ La referencia versionada hace inequívoca la evidencia criptográfica. Una firma
 no se interpreta como aplicable a versiones posteriores ni a otro Bundle con el
 mismo contenido.
 
-## Reglas para productores y custodios
+### Reglas para productores y custodios
 
 - El productor valida el Bundle contra esta IG antes de persistirlo.
 - El custodio crea el Bundle como recurso clínico inmutable y conserva su versión
@@ -48,7 +46,7 @@ GAUDÍ puede requerir un Bundle de trabajo para aplicar o verificar JAdES. Ese
 artefacto es transitorio: se utiliza para la interacción con BCCR y no reemplaza
 el Bundle clínico ni la evidencia detached almacenada por el custodio.
 
-## Reglas para consumidores
+### Reglas para consumidores
 
 El custodio entrega el Bundle junto con el o los `Provenance` de firma que lo
 referencian. Un consumidor debe:
@@ -64,7 +62,7 @@ referencian. Un consumidor debe:
 de la firma JAdES se determina mediante la verificación correspondiente de
 GAUDÍ/BCCR.
 
-## Consideraciones para perfiladores
+### Consideraciones para perfiladores
 
 Los mantenedores de esta IG deben conservar estas garantías al evolucionarla:
 

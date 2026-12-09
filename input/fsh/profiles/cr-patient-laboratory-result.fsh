@@ -24,16 +24,16 @@ Severity: #warning
 Expression: "family.length() <= 1000"
 
 Profile: CRPatientLaboratoryResult
-Parent: Patient
+Parent: https://hl7.or.cr/fhir/core/StructureDefinition/cr-patient
 Id: cr-patient-laboratory-result
 Title: "Patient - Resultados de Laboratorio"
 Description: "Perfil de paciente que define los datos del paciente necesarios para representar resultados de laboratorio, basado en el modelo lógico LogicalModelPatientLaboratoryResult y el perfil de paciente del CORE de Costa Rica."
 
-* ^url = "https://hl7.meddyg.com/fhir/laboratory-results/StructureDefinition/cr-patient-laboratory-result"
-* ^version = "0.3.0"
+* ^url = "https://hl7.or.cr/fhir/labresult/StructureDefinition/cr-patient-laboratory-result"
+* ^version = "0.1.0"
 * ^status = #draft
 * ^experimental = true
-* ^publisher = "MEDDYG"
+* ^publisher = "Iniciativa HL7 Costa Rica"
 * ^jurisdiction = urn:iso:std:iso:3166#CR
 
 // Identificadores del paciente (tipoIdentificador + identificacion del modelo lógico)
@@ -43,7 +43,7 @@ Description: "Perfil de paciente que define los datos del paciente necesarios pa
   * type 1..1 MS
     * ^short = "Tipo de identificador del paciente"
     * ^definition = "Clasifica la naturaleza del identificador del paciente, por ejemplo cédula nacional u otro identificador permitido por el ecosistema de salud costarricense. Este dato ayuda a interpretar el valor del identificador y a aplicar reglas de validación o conciliación entre sistemas."
-  * type from https://hl7.meddyg.com/fhir/laboratory-results/ValueSet/cr-identifier-types (required)
+  * type from https://hl7.or.cr/fhir/terminology/ValueSet/cr-tipo-identificacion (required)
   * system 1..1 MS
     * ^short = "Sistema emisor del identificador"
     * ^definition = "URI o namespace que indica qué autoridad, dominio o sistema define el identificador del paciente. Debe permitir a los implementadores distinguir entre identificadores nacionales, institucionales o locales usados en Costa Rica."
@@ -66,7 +66,7 @@ Description: "Perfil de paciente que define los datos del paciente necesarios pa
     * ^definition = "Primer nombre (obligatorio) y segundo nombre (opcional) del paciente."
   * family 1..1 MS
     * ^short = "Primer apellido del paciente"
-    * ^definition = "Primer apellido obligatorio del paciente, mapeado de primerApellido del modelo lógico. El segundo apellido puede representarse usando la extensión SecondSurname."
+    * ^definition = "Primer apellido obligatorio del paciente, mapeado de primerApellido del modelo lógico. Los apellidos se representan con las extensiones nacionales CRPrimerApellido y CRSegundoApellido heredadas del perfil de Core."
 * identifier obeys cr-patient-identifier-value-max-length
 * name obeys cr-patient-name-given-max-length and cr-patient-name-family-max-length
 

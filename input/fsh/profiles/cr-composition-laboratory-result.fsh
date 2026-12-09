@@ -8,16 +8,16 @@ Severity: #error
 Expression: "$this <= now()"
 
 Profile: CRCompositionLaboratoryResult
-Parent: Composition
+Parent: https://hl7.or.cr/fhir/core/StructureDefinition/cr-composition
 Id: cr-composition-laboratory-result
 Title: "Composition Laboratorio"
 Description: "Perfil de composición clínica para estructurar documentos de resultados de laboratorio (HbA1c y glucosa en ayunas) en el PoC de Costa Rica."
 
-* ^url = "https://hl7.meddyg.com/fhir/laboratory-results/StructureDefinition/cr-composition-laboratory-result"
-* ^version = "0.3.0"
+* ^url = "https://hl7.or.cr/fhir/labresult/StructureDefinition/cr-composition-laboratory-result"
+* ^version = "0.1.0"
 * ^status = #draft
 * ^experimental = true
-* ^publisher = "MEDDYG"
+* ^publisher = "Iniciativa HL7 Costa Rica"
 * ^jurisdiction = urn:iso:std:iso:3166#CR
 
 // ---------------------------------------------------------------------------
@@ -26,9 +26,9 @@ Description: "Perfil de composición clínica para estructurar documentos de res
 // Se exige porque es la unica copia firmada del identificador. Medido el
 // 2026-09-09 contra el validador de produccion de GAUDI: el digest cubre los
 // recursos dentro de Bundle.entry y deja fuera el sobre del Bundle, de modo que
-// Bundle.identifier se puede alterar sin invalidar la firma. El invariante
-// CRBundleIdentMatch1 exige que el del sobre sea copia de este.
-// Ver la pagina Alcance de la firma digital.
+// Bundle.identifier se puede alterar sin invalidar la firma. Por ello, el identificador
+// persistente del documento se conserva en Composition.identifier. El identificador
+// de Bundle identifica la versión del sobre. Ver la página Alcance de la firma digital.
 // ---------------------------------------------------------------------------
 * identifier 1..1 MS
 * identifier ^short = "Identificador del documento, cubierto por la firma"
@@ -54,7 +54,7 @@ Description: "Perfil de composición clínica para estructurar documentos de res
 * status ^definition = "Estado de la Composition que representa el documento clínico. Se fija como final para indicar que el documento de resultado de laboratorio está completo y listo para intercambio."
 
 * type 1..1 MS
-* type from https://hl7.meddyg.com/fhir/laboratory-results/ValueSet/cr-laboratory-document-type-codes (required)
+* type from https://hl7.or.cr/fhir/labresult/ValueSet/cr-laboratory-document-type-codes (required)
 * type = $loinc#11502-2
 * type ^short = "Tipo de documento clínico"
 * type ^definition = "Código LOINC que identifica el documento como un reporte de laboratorio. Es la clasificación documental principal del Bundle document."

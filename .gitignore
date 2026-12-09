@@ -16,4 +16,4 @@ Thumbs.db
 */**/*.pyc
 /connectathon-lab-results
 /scripts
-/generated
+/generated/Requirements-fromNarrative.json

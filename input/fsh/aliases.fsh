@@ -18,7 +18,19 @@ Alias: $v2-0074 = http://terminology.hl7.org/CodeSystem/v2-0074
 
 // Terminología FHIR core
 Alias: $v2-0203 = http://terminology.hl7.org/CodeSystem/v2-0203
+Alias: $device-category = http://hl7.org/fhir/device-category
 
 // Fija los ejemplos contra la versión publicada del perfil que declaran.
 RuleSet: VersionedExampleProfile(profileId)
-* meta.profile[0] = "https://hl7.meddyg.com/fhir/laboratory-results/StructureDefinition/{profileId}|0.3.0"
+* meta.profile[0] = "https://hl7.or.cr/fhir/labresult/StructureDefinition/{profileId}|0.1.0"
+
+RuleSet: IdentificadorObservacion(establecimiento, codigo)
+* identifier.use = #official
+* identifier.system = "https://hl7.or.cr/fhir/sid/observacion/{establecimiento}"
+* identifier.value = "{codigo}"
+
+RuleSet: IdentificadorOrganizacionPoC(numero)
+* identifier[0].use = #official
+* identifier[0].type = https://hl7.or.cr/fhir/terminology/CodeSystem/cr-tipo-identificacion-organizacion#cedula-juridica "Cédula Jurídica"
+* identifier[0].system = "https://hl7.or.cr/fhir/sid/cedula-juridica"
+* identifier[0].value = "{numero}"

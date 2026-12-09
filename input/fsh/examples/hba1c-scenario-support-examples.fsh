@@ -15,7 +15,7 @@ Usage: #example
 * active = true
 * practitioner = Reference(PractitionerLaboratoryResultExample)
 * organization = Reference(OrganizationEBAISGoicoechea2LabExample)
-* code[0] = http://terminology.hl7.org/CodeSystem/practitioner-role#doctor
+* code[profesion] = https://hl7.or.cr/fhir/terminology/CodeSystem/cr-profesion-salud#medicina "Medicina"
 
 Instance: PatientHbA1cTamizajeEBAISExample
 InstanceOf: CRPatientLaboratoryResult
@@ -28,19 +28,23 @@ Usage: #example
 * text.status = #generated
 * text.div = "<div xmlns='http://www.w3.org/1999/xhtml' lang='es' xml:lang='es'><p>Paciente en escenario de tamizaje metabólico en EBAIS.</p></div>"
 * identifier
-  * type = CRIdentifierTypeCodes#cedula-nacional "Cédula Nacional"
-  * system = "https://hl7.meddyg.com/fhir/laboratory-results/sid/cedula-nacional"
+  * use = #official
+  * type = https://hl7.or.cr/fhir/terminology/CodeSystem/cr-tipo-identificacion#cedula-nacional "Cédula Nacional"
+  * system = "https://hl7.or.cr/fhir/sid/cedula-nacional"
   * value = "201230456"
 
 * name
   * use = #official
   * given[0] = "Laura"
   * given[1] = "María"
-  * family = "Vargas"
-  * family.extension[SecondSurname].valueString = "Rojas"
+  * family = "Vargas Rojas"
+  * family.extension[primerApellido].extension[valor].valueString = "Vargas"
+  * family.extension[segundoApellido].extension[valor].valueString = "Rojas"
 
 * birthDate = "1987-03-22"
 * gender = #female
+* extension[sexoAlNacer].extension[type].valueCodeableConcept = $loinc#76689-9
+* extension[sexoAlNacer].extension[value].valueCodeableConcept = http://hl7.org/fhir/administrative-gender#female
 
 Instance: PatientHbA1cSeguimientoEBAISExample
 InstanceOf: CRPatientLaboratoryResult
@@ -53,19 +57,23 @@ Usage: #example
 * text.status = #generated
 * text.div = "<div xmlns='http://www.w3.org/1999/xhtml' lang='es' xml:lang='es'><p>Paciente en seguimiento longitudinal de control glucémico en EBAIS.</p></div>"
 * identifier
-  * type = CRIdentifierTypeCodes#cedula-nacional "Cédula Nacional"
-  * system = "https://hl7.meddyg.com/fhir/laboratory-results/sid/cedula-nacional"
+  * use = #official
+  * type = https://hl7.or.cr/fhir/terminology/CodeSystem/cr-tipo-identificacion#cedula-nacional "Cédula Nacional"
+  * system = "https://hl7.or.cr/fhir/sid/cedula-nacional"
   * value = "108760543"
 
 * name
   * use = #official
   * given[0] = "Carlos"
   * given[1] = "Andrés"
-  * family = "Jiménez"
-  * family.extension[SecondSurname].valueString = "Solano"
+  * family = "Jiménez Solano"
+  * family.extension[primerApellido].extension[valor].valueString = "Jiménez"
+  * family.extension[segundoApellido].extension[valor].valueString = "Solano"
 
 * birthDate = "1975-10-09"
 * gender = #male
+* extension[sexoAlNacer].extension[type].valueCodeableConcept = $loinc#76689-9
+* extension[sexoAlNacer].extension[value].valueCodeableConcept = http://hl7.org/fhir/administrative-gender#male
 
 Instance: PatientHbA1cHospitalControlExample
 InstanceOf: CRPatientLaboratoryResult
@@ -78,19 +86,23 @@ Usage: #example
 * text.status = #generated
 * text.div = "<div xmlns='http://www.w3.org/1999/xhtml' lang='es' xml:lang='es'><p>Paciente en control hospitalario por diabetes con HbA1c alterada.</p></div>"
 * identifier
-  * type = CRIdentifierTypeCodes#cedula-nacional "Cédula Nacional"
-  * system = "https://hl7.meddyg.com/fhir/laboratory-results/sid/cedula-nacional"
+  * use = #official
+  * type = https://hl7.or.cr/fhir/terminology/CodeSystem/cr-tipo-identificacion#cedula-nacional "Cédula Nacional"
+  * system = "https://hl7.or.cr/fhir/sid/cedula-nacional"
   * value = "304560789"
 
 * name
   * use = #official
   * given[0] = "José"
   * given[1] = "Miguel"
-  * family = "Castro"
-  * family.extension[SecondSurname].valueString = "Mora"
+  * family = "Castro Mora"
+  * family.extension[primerApellido].extension[valor].valueString = "Castro"
+  * family.extension[segundoApellido].extension[valor].valueString = "Mora"
 
 * birthDate = "1968-07-14"
 * gender = #male
+* extension[sexoAlNacer].extension[type].valueCodeableConcept = $loinc#76689-9
+* extension[sexoAlNacer].extension[value].valueCodeableConcept = http://hl7.org/fhir/administrative-gender#male
 
 Instance: SpecimenHbA1cTamizajeEBAISExample
 InstanceOf: CRSpecimenLaboratoryResult

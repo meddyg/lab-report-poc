@@ -8,11 +8,11 @@ Id: LogicalModelDocumentLaboratoryReport
 Title: "Documento de Reporte de Laboratorio"
 Description: "Modelo logico que define la estructura minima de un documento clinico de reporte de laboratorio para intercambio en el PoC de Costa Rica. Integra metadatos documentales, actores, resultado diagnostico y trazabilidad."
 
-* ^url = "https://hl7.meddyg.com/fhir/laboratory-results/StructureDefinition/LogicalModelDocumentLaboratoryReport"
-* ^version = "0.3.0"
+* ^url = "https://hl7.or.cr/fhir/labresult/StructureDefinition/LogicalModelDocumentLaboratoryReport"
+* ^version = "0.1.0"
 * ^status = #draft
 * ^experimental = true
-* ^publisher = "MEDDYG"
+* ^publisher = "Iniciativa HL7 Costa Rica"
 
 // --- Metadatos documentales ---
 * identificadorDocumento 1..1 Identifier "Identificador de negocio del documento."

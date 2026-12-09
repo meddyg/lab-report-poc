@@ -9,16 +9,16 @@ Title: "Ejemplo Logico Documento Reporte Laboratorio HbA1c"
 Description: "Ejemplo de instancia del documento de reporte de laboratorio para HbA1c."
 Usage: #example
 
-* identificadorDocumento.system = "urn:ietf:rfc:3986"
-* identificadorDocumento.value = "urn:uuid:1f3f3e58-4a94-4cf2-9d7b-3ff2c9f8a101"
+* identificadorDocumento.system = "https://hl7.or.cr/fhir/sid/documento/cj-3101000100"
+* identificadorDocumento.value = "DOC-HBA1C"
 
 * estadoDocumento = #final
 * tipoDocumento = $loinc#11502-2
 * fechaDocumento = "2026-04-07T09:35:00-06:00"
 * tituloDocumento = "Reporte de laboratorio HbA1c"
 
-* paciente.identificacion[0].system = "https://hl7.meddyg.com/fhir/laboratory-results/sid/cedula-nacional"
-* paciente.identificacion[0].type = CRIdentifierTypeCodes#cedula-nacional
+* paciente.identificacion[0].system = "https://hl7.or.cr/fhir/sid/cedula-nacional"
+* paciente.identificacion[0].type = https://hl7.or.cr/fhir/terminology/CodeSystem/cr-tipo-identificacion#cedula-nacional
 * paciente.identificacion[0].value = "105480406"
 * paciente.primerNombre = "Frank"
 * paciente.primerApellido = "Rosich"
@@ -26,14 +26,14 @@ Usage: #example
 * paciente.edad = 64
 * paciente.sexo = #unknown
 
-* autorProfesional[0].identificacion.system = "https://hl7.meddyg.com/fhir/laboratory-results/sid/cedula-nacional"
-* autorProfesional[0].identificacion.value = "1-2345-6789"
+* autorProfesional[0].identificacion.system = "https://hl7.or.cr/fhir/sid/cedula-nacional"
+* autorProfesional[0].identificacion.value = "123456789"
 * autorProfesional[0].tipoIdentificador = #cedula-nacional
 * autorProfesional[0].primerNombre = "Mariana"
 * autorProfesional[0].primerApellido = "Vargas"
 * autorProfesional[0].sexo = #female
 
-* organizacionEmisora.identificacion[0].system = "https://hl7.meddyg.com/fhir/laboratory-results/sid/ccss-organization-id"
+* organizacionEmisora.identificacion[0].system = "https://hl7.or.cr/fhir/sid/cedula-juridica"
 * organizacionEmisora.identificacion[0].value = "HMX-001"
 * organizacionEmisora.tipoIdentificador = #cedula-juridica
 * organizacionEmisora.nombre = "Laboratorio Clinico Biometralab"
@@ -73,26 +73,23 @@ Usage: #example
 * fechaDocumento = "2026-04-07T11:00:00-06:00"
 * tituloDocumento = "Reporte de laboratorio glucosa en ayunas"
 
-* paciente.identificacion[0].system = "https://hl7.meddyg.com/fhir/laboratory-results/sid/dimex"
-* paciente.identificacion[0].type = CRIdentifierTypeCodes#dimex
+* paciente.identificacion[0].system = "https://hl7.or.cr/fhir/sid/dimex"
+* paciente.identificacion[0].type = https://hl7.or.cr/fhir/terminology/CodeSystem/cr-tipo-identificacion#dimex
 * paciente.identificacion[0].value = "DIMEX-99887766"
-* paciente.identificacion[1].system = "https://hl7.meddyg.com/fhir/laboratory-results/sid/pasaporte"
-* paciente.identificacion[1].type = CRIdentifierTypeCodes#pasaporte
-* paciente.identificacion[1].value = "P-CR-55667788"
 * paciente.primerNombre = "Frank"
 * paciente.primerApellido = "Rosich"
 * paciente.fechaNacimiento = "1961-01-18"
 * paciente.edad = 64
 * paciente.sexo = #unknown
 
-* autorProfesional[0].identificacion.system = "https://hl7.meddyg.com/fhir/laboratory-results/sid/cedula-nacional"
+* autorProfesional[0].identificacion.system = "https://hl7.or.cr/fhir/sid/cedula-nacional"
 * autorProfesional[0].identificacion.value = "2-3456-7890"
 * autorProfesional[0].tipoIdentificador = #cedula-nacional
 * autorProfesional[0].primerNombre = "Carlos"
 * autorProfesional[0].primerApellido = "Mora"
 * autorProfesional[0].sexo = #male
 
-* organizacionEmisora.identificacion[0].system = "https://hl7.meddyg.com/fhir/laboratory-results/sid/ccss-organization-id"
+* organizacionEmisora.identificacion[0].system = "https://hl7.or.cr/fhir/sid/cedula-juridica"
 * organizacionEmisora.identificacion[0].value = "LAB-002"
 * organizacionEmisora.tipoIdentificador = #cedula-juridica
 * organizacionEmisora.nombre = "Laboratorio Clinico Central"

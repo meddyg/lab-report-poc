@@ -3,16 +3,16 @@
 // ==============================================================================================================
 
 Profile: CRPractitionerRoleLaboratoryResult
-Parent: PractitionerRole
+Parent: https://hl7.or.cr/fhir/core/StructureDefinition/cr-practitioner-role
 Id: cr-practitioner-role-laboratory-result
 Title: "PractitionerRole - Resultados de Laboratorio"
 Description: "Perfil de PractitionerRole para representar el contexto organizacional y funcional del profesional de salud dentro del flujo de intercambio de resultados de laboratorio."
 
-* ^url = "https://hl7.meddyg.com/fhir/laboratory-results/StructureDefinition/cr-practitioner-role-laboratory-result"
-* ^version = "0.3.0"
+* ^url = "https://hl7.or.cr/fhir/labresult/StructureDefinition/cr-practitioner-role-laboratory-result"
+* ^version = "0.1.0"
 * ^status = #draft
 * ^experimental = true
-* ^publisher = "MEDDYG"
+* ^publisher = "Iniciativa HL7 Costa Rica"
 * ^jurisdiction = urn:iso:std:iso:3166#CR
 
 * practitioner 1..1 MS
@@ -29,10 +29,9 @@ Description: "Perfil de PractitionerRole para representar el contexto organizaci
 * active ^short = "Rol activo"
 * active ^definition = "Indica si el rol del profesional se encuentra vigente para participar en el intercambio de resultados de laboratorio."
 
-* code 0..* MS
-* code from http://hl7.org/fhir/ValueSet/practitioner-role 
-* code ^short = "Tipo de rol profesional"
-* code ^definition = "Clasificación funcional del rol del profesional dentro del contexto organizacional del laboratorio."
+* code[profesion] 1..1 MS
+* code[profesion] ^short = "Profesión con la que el profesional ejerce en el laboratorio"
+* code[profesion] ^definition = "Profesión sanitaria del catálogo nacional, heredada de CRPractitionerRole."
 
 * specialty 0..0
 * specialty ^short = "Sin especialidad en este PoC"

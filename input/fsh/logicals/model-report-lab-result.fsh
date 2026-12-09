@@ -8,11 +8,11 @@ Id: LogicalModelReportLaboratoryResult
 Title: "Reporte de Resultado de Laboratorio"
 Description: "Modelo lógico que define los datos necesarios para representar un reporte de resultado de laboratorio, basado en la documentación para este caso de uso."
 
-* ^url = "https://hl7.meddyg.com/fhir/laboratory-results/StructureDefinition/LogicalModelReportLaboratoryResult"
-* ^version = "0.3.0"
+* ^url = "https://hl7.or.cr/fhir/labresult/StructureDefinition/LogicalModelReportLaboratoryResult"
+* ^version = "0.1.0"
 * ^status = #draft
 * ^experimental = true
-* ^publisher = "MEDDYG"
+* ^publisher = "Iniciativa HL7 Costa Rica"
 
 * identificacion 1..1 Identifier "Identificador del reporte de resultado de laboratorio."
     "Identificador único del reporte de resultado de laboratorio. Permite rastrear el documento o paquete clínico del resultado HbA1c a través de sistemas emisores, repositorios o consumidores."

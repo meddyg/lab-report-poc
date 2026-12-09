@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+{% assign baselang = include.lang | default: '' | slice: 0,2 | downcase %}
+{% assign rtl_langs = "ar,dv,fa,ha,he,iw,ji,ps,sd,ug,ur,yi" | split: "," %}
+{% if baselang != "" and rtl_langs contains baselang %}
+{% assign dir = 'rtl' %}
+{% else %}
+{% assign dir = 'ltr' %}
+{% endif %}
+<html xml:lang="{{include.lang}}" xmlns="http://www.w3.org/1999/xhtml" lang="{{include.lang}}" dir="{{dir}}">
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>{{site.data.pages[localPage].titlelang[include.lang] | escape_once}} - {{site.data.fhir.ig.title | escape_once}} v{{site.data.fhir.ig.version | escape_once}}</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="{{site.data.info.assets}}fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="{{site.data.info.assets}}assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="{{site.data.info.assets}}assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="{{site.data.info.assets}}assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="{{site.data.info.assets}}assets/css/prism.css" rel="stylesheet" />
+    <link href="{{site.data.info.assets}}assets/css/liquid.css" rel="stylesheet" />
+    <link href="{{site.data.info.assets}}assets/css/project.css" rel="stylesheet"/>
+  	{% include fragment-css.html lang=include.lang %}
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="{{site.data.info.assets}}assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    {% comment %}
+      Bloque propio de las guías de la Iniciativa HL7 Costa Rica: el ícono y la vista previa en redes sociales
+      (Open Graph y Twitter Cards) son el logo de la Iniciativa, los mismos archivos que la portada del sitio
+      (hl7.or.cr, generados con publicar/Iconos.java). Los íconos van en input/images de la guía porque el
+      IG Publisher no admite un <link href> absoluto; la imagen de la vista previa sí se toma de hl7.or.cr.
+      El resto del archivo es copia de fragment-pagebegin.html del template (fhir2.base.template), que no ofrece
+      otro punto de extensión en <head>; al actualizar el template hay que revisar esta copia.
+    {% endcomment %}
+    <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48"/>
+    <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32"/>
+    <link rel="icon" href="favicon-16.png" type="image/png" sizes="16x16"/>
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180"/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:site_name" content="Iniciativa HL7 Costa Rica"/>
+    <meta property="og:locale" content="es_CR"/>
+    <meta property="og:url" content="{{site.data.fhir.canonical}}/{{include.lang}}/{{localPage}}"/>
+    <meta property="og:title" content="{{site.data.pages[localPage].titlelang[include.lang] | escape_once}} - {{site.data.fhir.ig.titlelang[include.lang] | escape_once}}"/>
+    <meta property="og:description" content="{{site.data.fhir.ig.descriptionlang[include.lang] | strip_newlines | strip | escape_once}}"/>
+    <meta property="og:image" content="https://hl7.or.cr/vista-previa-logo.png"/>
+    <meta property="og:image:secure_url" content="https://hl7.or.cr/vista-previa-logo.png"/>
+    <meta property="og:image:type" content="image/png"/>
+    <meta property="og:image:width" content="1200"/>
+    <meta property="og:image:height" content="630"/>
+    <meta property="og:image:alt" content="Logo de la Iniciativa HL7® Costa Rica"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:title" content="{{site.data.pages[localPage].titlelang[include.lang] | escape_once}} - {{site.data.fhir.ig.titlelang[include.lang] | escape_once}}"/>
+    <meta name="twitter:description" content="{{site.data.fhir.ig.descriptionlang[include.lang] | strip_newlines | strip | escape_once}}"/>
+    <meta name="twitter:image" content="https://hl7.or.cr/vista-previa-logo.png"/>
+    <meta name="twitter:image:alt" content="Logo de la Iniciativa HL7® Costa Rica"/>
+  </head>
+  <body onload="document.body.style.opacity='1'">
+{% assign label = {{site.data.pages[localPage].label}} | split: '.0' %}
+	  <script type="text/javascript" src="{{site.data.info.assets}}assets/js/prism.js"></script>
+	  <script type="text/javascript" src="{{site.data.info.assets}}assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="{{site.data.info.assets}}assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="{{site.data.info.assets}}assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="{{site.data.info.assets}}assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"{{site.data.info.headingOffset}}{{label}}"}
+    h3,h4,h5,h6{--heading-prefix:"{{site.data.info.headingOffset}}{{site.data.pages[localPage].label}}"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+{% if site.data.info.fcpspec == 'true' %}
+        <div id="fcp-nav">
+          <a id="fcp-logo" no-external="true" href="https://confluence.hl7.org/display/FCP/FCP+Specification+Registry">
+            <img height="60" alt="{{site.data.stringsBase[include.lang]['VisitFCP']}}" src="assets/images/fcp-logo.png"/>
+          </a>
+        </div>
+{% endif %}
+        {% include fragment-header.html lang=include.lang %}
+{% if site.data.info.releaselabel != '' %}
+{% assign status = site.data.fhir.releaseLabellang[include.lang] %}
+{% else %}
+{% assign status = site.data.fhir.ig.status %}
+{% endif %}
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">{{site.data.fhir.ig.titlelang[include.lang] | escape_once}}</span>
+            <br/>
+            <span style="display:inline-block;">{{site.data.fhir.ig.version}} - {{status}}
+{% assign igId = site.data.fhir.ig.id | prepend: "ImplementationGuide/" %}
+{% for jurisdiction in site.data.resources[igId].jurisdictions %}
+{% if jurisdiction.flag %}
+  <img alt="{{jurisdiction.name}} {{site.data.stringsBase[include.lang]['CountryFlag']}}" src="../assets/images/{{jurisdiction.flag}}.svg" height="16" title="{{jurisdiction.name}}"/>
+{% elsif jurisdiction.code %}
+  <span title="{{jurisdiction.name}}">{{jurisdiction.code}}</span>
+{% else %}
+  {{jurisdiction.name}}
+{% endif %}
+{% endfor %}
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+{% if dir=="rtl" %}
+              {% include fragment-language.html lang=include.lang %}
+{% endif %}
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="{{site.data.fhir.path}}index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              {% include {{ include.lang }}/menu.xml %}
+            </div>  <!-- /.nav-collapse -->
+{% if dir=="ltr" %}
+              {% include fragment-language.html lang=include.lang %}
+{% endif %}
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+{% assign shownav = site.data.info.shownav | downcase | slice: 0 %}
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          {{site.data.pages[localPage].breadcrumblang[include.lang]}}
+{% if shownav == 'y' %}
+          <span style="float: var(--ig-right);">
+{% if site.data.pages[localPage].previous %}
+            <a href="{{site.data.pages[localPage].previous}}">{{site.data.stringsBase[include.lang]['PrevPage'] | escape_once}}</a> | 
+{% endif %}
+            <a href="#bottom">{{site.data.stringsBase[include.lang]['PageBottom']}}</a>
+{% if site.data.pages[localPage].next %}
+          | <a href="{{site.data.pages[localPage].next}}">{{site.data.stringsBase[include.lang]['NextPage'] | escape_once}}</a>
+{% endif %}
+          </span>
+{% endif %}
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">

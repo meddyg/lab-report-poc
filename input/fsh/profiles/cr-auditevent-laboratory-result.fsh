@@ -12,21 +12,21 @@
 // ==============================================================================================================
 
 Profile: CRAuditEventLaboratoryResult
-Parent: AuditEvent
+Parent: https://hl7.or.cr/fhir/core/StructureDefinition/cr-auditevent
 Id: cr-auditevent-laboratory-result
 Title: "AuditEvent Resultado de Laboratorio"
 Description: "Perfil de auditoría para registrar los eventos de acceso y modificación de resultados de laboratorio en el flujo del PoC de Costa Rica. Cada actor del flujo (FHIR Repository, Document Registry, Patient Identity Source, Consent, Client FHIR) debe generar un AuditEvent por cada acción relevante."
 
-* ^url = "https://hl7.meddyg.com/fhir/laboratory-results/StructureDefinition/cr-auditevent-laboratory-result"
-* ^version = "0.3.0"
+* ^url = "https://hl7.or.cr/fhir/labresult/StructureDefinition/cr-auditevent-laboratory-result"
+* ^version = "0.1.0"
 * ^status = #draft
 * ^experimental = true
-* ^publisher = "MEDDYG"
+* ^publisher = "Iniciativa HL7 Costa Rica"
 * ^jurisdiction = urn:iso:std:iso:3166#CR
 
 // --- Categoría: tipo de evento ---
 * category 1..1 MS
-* category from http://hl7.org/fhir/ValueSet/audit-event-type (extensible)
+* category from https://hl7.or.cr/fhir/terminology/ValueSet/cr-categoria-auditoria (required)
 * category ^short = "Categoría del evento (REST, DICOM, etc.)"
 * category ^definition = "Categoría del evento de auditoría. Para este perfil se usa la categoría REST para todos los eventos del flujo."
 
@@ -56,7 +56,7 @@ Description: "Perfil de auditoría para registrar los eventos de acceso y modifi
 * outcome ^definition = "Indica si el evento fue exitoso (0) o si ocurrió un error (4, 8, 12). En flujos normales el valor esperado es éxito."
 
 // --- Agente: quién realizó la acción ---
-* agent 1..* MS
+* agent 2..* MS
 * agent ^short = "Actor que realizó o solicitó la acción"
 * agent ^slicing.discriminator.type = #value
 * agent ^slicing.discriminator.path = "requestor"
@@ -64,20 +64,20 @@ Description: "Perfil de auditoría para registrar los eventos de acceso y modifi
 
 * agent contains
     solicitante 1..1 MS and
-    receptor 0..1 MS
+    receptor 1..1 MS
 
 * agent[solicitante].requestor = true
 * agent[solicitante].requestor ^short = "true: este agente inició la solicitud"
 * agent[solicitante].who 1..1 MS
-* agent[solicitante].who only Reference(CROrganizationLaboratoryResult or CRPractitionerLaboratoryResult or CRPractitionerRoleLaboratoryResult or CRPatientLaboratoryResult)
-* agent[solicitante].who ^short = "Sistema o persona que inició la acción"
+* agent[solicitante].who only Reference(CRDeviceSistema or CRPractitionerRoleLaboratoryResult or CRPractitionerLaboratoryResult or CRPatientLaboratoryResult)
+* agent[solicitante].who ^short = "Sistema registrado o persona que inició la acción"
 * agent[solicitante].type MS
 * agent[solicitante].type ^short = "Rol del agente solicitante (Client, Source, etc.)"
 
 * agent[receptor].requestor = false
 * agent[receptor].requestor ^short = "false: este agente recibió/procesó la solicitud"
 * agent[receptor].who 1..1 MS
-* agent[receptor].who only Reference(CROrganizationLaboratoryResult)
+* agent[receptor].who only Reference(CRDeviceSistema)
 * agent[receptor].who ^short = "Sistema que recibió y procesó la solicitud"
 * agent[receptor].type MS
 * agent[receptor].type ^short = "Rol del agente receptor (Repository, Registry, etc.)"
@@ -85,7 +85,7 @@ Description: "Perfil de auditoría para registrar los eventos de acceso y modifi
 // --- Fuente: sistema que genera el AuditEvent ---
 * source 1..1 MS
 * source.observer 1..1 MS
-* source.observer only Reference(CROrganizationLaboratoryResult)
+* source.observer only Reference(CRDeviceSistema)
 * source.observer ^short = "Sistema que genera y reporta este AuditEvent"
 * source.observer ^definition = "Identifica el sistema responsable de generar este registro de auditoría. Es el actor del flujo que registra el evento (p. ej. el FHIR Repository registra los accesos a sus recursos)."
 

@@ -19,16 +19,16 @@ Severity: #warning
 Expression: "family.length() <= 1000"
 
 Profile: CRPractitionerLaboratoryResult
-Parent: Practitioner
+Parent: https://hl7.or.cr/fhir/core/StructureDefinition/cr-practitioner
 Id: cr-practitioner-laboratory-result
 Title: "Practitioner - Resultados de Laboratorio"
 Description: "Perfil de profesional de salud que define los datos del profesional necesarios para representar resultados de laboratorio, basado en el modelo lógico LogicalModelPractitionerLaboratoryResult y el perfil de practitioner del CORE de Costa Rica."
 
-* ^url = "https://hl7.meddyg.com/fhir/laboratory-results/StructureDefinition/cr-practitioner-laboratory-result"
-* ^version = "0.3.0"
+* ^url = "https://hl7.or.cr/fhir/labresult/StructureDefinition/cr-practitioner-laboratory-result"
+* ^version = "0.1.0"
 * ^status = #draft
 * ^experimental = true
-* ^publisher = "MEDDYG"
+* ^publisher = "Iniciativa HL7 Costa Rica"
 * ^jurisdiction = urn:iso:std:iso:3166#CR
 
 // Identificadores del profesional (tipoIdentificador + identificacion del modelo lógico)
@@ -38,7 +38,7 @@ Description: "Perfil de profesional de salud que define los datos del profesiona
   * type 1..1 MS
     * ^short = "Tipo de identificador del profesional"
     * ^definition = "Categoriza el identificador del profesional, por ejemplo cédula, licencia o identificador institucional, permitiendo a los sistemas interoperar con claridad sobre la naturaleza de la credencial reportada."
-  * type from https://hl7.meddyg.com/fhir/laboratory-results/ValueSet/cr-identifier-types (required)
+  * type from https://hl7.or.cr/fhir/terminology/ValueSet/cr-tipo-identificacion-profesional (required)
   * system 1..1 MS
     * ^short = "Sistema del identificador profesional"
     * ^definition = "Namespace o URI de la autoridad emisora del identificador del profesional. Sirve para diferenciar identificadores nacionales, institucionales o locales dentro del ecosistema costarricense."
@@ -50,9 +50,6 @@ Description: "Perfil de profesional de salud que define los datos del profesiona
 * name 1..1 MS
   * ^short = "Nombre del profesional de salud"
   * ^definition = "Nombre oficial del profesional que participa en la generación, validación o interpretación del resultado de laboratorio, utilizado para presentación clínica, trazabilidad y auditoría del PoC."
-  * ^slicing.discriminator.type = #value
-  * ^slicing.discriminator.path = "use"
-  * ^slicing.rules = #open
   * use = #official
     * ^short = "Nombre oficial del profesional"
     * ^definition = "Indica que el nombre reportado corresponde al nombre oficial con el cual el profesional debe figurar en el documento clínico o en el intercambio del resultado."
@@ -61,7 +58,7 @@ Description: "Perfil de profesional de salud que define los datos del profesiona
     * ^definition = "Primer nombre (obligatorio) y segundo nombre (opcional) del profesional de salud."
   * family 1..1 MS
     * ^short = "Primer apellido del profesional"
-    * ^definition = "Primer apellido obligatorio del profesional de salud, mapeado de primerApellido del modelo lógico. El segundo apellido puede representarse usando la extensión SecondSurname."
+    * ^definition = "Primer apellido obligatorio del profesional de salud, mapeado de primerApellido del modelo lógico. Los apellidos se representan con las extensiones nacionales CRPrimerApellido y CRSegundoApellido heredadas del perfil de Core."
 * identifier obeys cr-practitioner-identifier-value-max-length
 * name obeys cr-practitioner-name-given-max-length and cr-practitioner-name-family-max-length
 

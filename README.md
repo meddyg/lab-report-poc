@@ -1,37 +1,29 @@
-# Resultados de Laboratorio — HL7 FHIR Costa Rica (PoC Meddyg)
+# Resultados de Laboratorio de Costa Rica — HL7 FHIR R5 (borrador nacional, sector privado)
 
-Guía de implementación `hl7.fhir.cr.meddyg.laboratory-results`. Define los perfiles,
+Guía de implementación `hl7.fhir.cr.labresult` (canónica `https://hl7.or.cr/fhir/labresult`). Define los perfiles,
 extensiones, terminologías y ejemplos para el intercambio de resultados de
 laboratorio clínico, con firma digital JAdES a través de GAUDÍ.
 
 ## Cómo compilar
 
-**Siempre dentro del contenedor `igs-cr`, y de a una corrida a la vez.**
+Las guías se compilan dentro del contenedor compartido `igs-fhir-r5`, desde `/igs`, con
+el único orquestador del directorio:
 
 ```bash
-docker exec -w /ig/laboratory-result-test.git igs-cr bash _genonce.sh
+docker exec -it igs-fhir-r5 bash -lc 'cd /igs && ./_build.sh'
 ```
 
-Las dos condiciones son por experiencia, no por gusto:
-
-- **Dentro del contenedor**, porque el IG Publisher necesita `jekyll`, `ruby`, `java`
-  y `sushi`, y `igs-cr` es el único entorno de esta máquina que los tiene los cuatro.
-  Corriéndolo desde el host, el publisher valida bien y muere al generar el HTML.
-- **De a una**, porque `_genonce.sh` limpia `output/` y `temp/` al arrancar. Dos
-  corridas simultáneas se borran los archivos entre sí mientras los escriben, y las
-  dos fallan con `NoSuchFileException` sobre archivos que la otra acaba de eliminar.
-
-Y una advertencia que vale la pena conocer antes de invocarlo: **el script no es
-idempotente ante un fallo.** Limpia el `output/` anterior antes de empezar, así que
-una corrida interrumpida deja el proyecto sin el build viejo y sin el nuevo. Si el
-paquete anterior importa, respaldarlo primero.
-
-Para solo regenerar los recursos FHIR, sin HTML ni validación, alcanza con SUSHI, que
-sí corre en el host:
+Sin selector compila todas las guías secuencialmente. Para compilar una guía y sus
+dependencias locales, usa `terminology`, `core`, `imagingreport`, `ph4h` o
+`laboratory-results`; por ejemplo:
 
 ```bash
-sushi .
+docker exec -it igs-fhir-r5 bash -lc 'cd /igs && ./_build.sh laboratory-results'
 ```
+
+El script muestra la versión de SUSHI instalada en el contenedor. Los utilitarios de
+generación y validación viven fuera de los repositorios de las IG, en `build-scripts/`.
+No ejecutes varias compilaciones simultáneas: comparten la caché de paquetes FHIR.
 
 ## Estructura
 
@@ -43,6 +35,20 @@ input/fsh/examples/        instancias de ejemplo
 input/fsh/logicals/        modelos lógicos de la captura
 input/pagecontent/         páginas narrativas de la guía
 ```
+
+## Alineamiento con las guías nacionales
+
+Los perfiles del caso de uso derivan de los perfiles correspondientes de CR Core: por ejemplo,
+`CRPatientLaboratoryResult` deriva de `CRPatient` y `CRObservationLaboratoryResult` deriva de
+`CRObservation`. Las restricciones nacionales heredadas se conservan; esta guía solo agrega las
+reglas que necesita el intercambio de resultados de laboratorio. Los ejemplos también usan los
+ValueSets y sistemas de identificación nacionales para pacientes, profesionales, organizaciones,
+auditoría y procedencia.
+
+La terminología local se limita a conceptos propios del dominio de laboratorio o del PoC, como
+pruebas y métodos analíticos, y al identificador del reporte del proveedor. El ValueSet local de
+tipo documental especializa el documento de laboratorio porque el ValueSet nacional actual no
+incluye todavía el código LOINC `11502-2` utilizado por este caso de uso.
 
 ## Páginas que conviene leer antes de implementar
 
@@ -56,12 +62,5 @@ input/pagecontent/         páginas narrativas de la guía
 
 ## Estado del QA
 
-Última compilación verificada: 0 errores, 7 advertencias, 1 enlace roto.
-
-Las 7 advertencias que quedan no son defectos del contenido: cinco piden asignar OID
-a los ValueSets y CodeSystems para uso con terminologías basadas en OID, como CDA, y
-dos son un timeout transitorio del servidor de terminología al validar un código.
-
-Asignar los OID requiere decidir una raíz que la organización realmente controle, así
-que es una decisión de gobernanza y no un arreglo técnico. El publisher lo configura
-con el parámetro `auto-oid-root`.
+La revisión actualizó dependencias, perfiles, terminología y ejemplos. Debe compilarse
+de nuevo antes de registrar resultados de QA para esta versión.

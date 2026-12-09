@@ -4,16 +4,16 @@ Severity: #error
 Expression: "target.all(reference.matches('^((https?://[^/]+(/[^/]+)*)/)?Bundle/[^/]+/_history/[^/]+$'))"
 
 Profile: CRDetachedSignatureProvenanceLaboratoryResult
-Parent: Provenance
+Parent: https://hl7.or.cr/fhir/core/StructureDefinition/cr-provenance
 Id: cr-detached-signature-provenance-laboratory-result
 Title: "Provenance de Firma Detached de Resultado de Laboratorio"
 Description: "Evidencia criptografica JAdES emitida por GAUDI para una version inmutable de CRBundleLaboratoryResult."
 
-* ^url = "https://hl7.meddyg.com/fhir/laboratory-results/StructureDefinition/cr-detached-signature-provenance-laboratory-result"
-* ^version = "0.3.0"
+* ^url = "https://hl7.or.cr/fhir/labresult/StructureDefinition/cr-detached-signature-provenance-laboratory-result"
+* ^version = "0.1.0"
 * ^status = #draft
 * ^experimental = true
-* ^publisher = "MEDDYG"
+* ^publisher = "Iniciativa HL7 Costa Rica"
 * ^jurisdiction = urn:iso:std:iso:3166#CR
 * obeys CRDetachedSignatureTargetVersion1
 
@@ -24,6 +24,10 @@ Description: "Evidencia criptografica JAdES emitida por GAUDI para una version i
 
 * recorded 1..1 MS
 * recorded ^short = "Registro de la evidencia de firma"
+
+* activity 1..1 MS
+* activity from https://hl7.or.cr/fhir/terminology/ValueSet/cr-actividad-procedencia (required)
+* activity = http://terminology.hl7.org/CodeSystem/iso-21089-lifecycle#originate
 
 * agent 1..* MS
 * agent ^short = "Participantes de la cadena de custodia"
